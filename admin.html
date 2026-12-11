@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Comfyteria | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>Comfyteria</h2>
+
+        <a href="#dashboard"><span class="sidebar-icon">🏠</span> Dashboard</a>
+        <a href="#menu-management"><span class="sidebar-icon">🍽️</span> Menu</a>
+        <a href="#orders"><span class="sidebar-icon">🛍️</span> Orders</a>
+        <a href="#reservations"><span class="sidebar-icon">📅</span> Reservations</a>
+        <a href="#inventory"><span class="sidebar-icon">📦</span> Inventory</a>
+        <a href="#stock-history"><span class="sidebar-icon">📜</span> Stock History</a>
+         <a href="#low-stock"><span class="sidebar-icon">⚠️</span> Low Stock Alerts</a>
+        <a href="#reports"><span class="sidebar-icon">📊</span> Reports</a>
+        <a href="#staff"><span class="sidebar-icon">👥</span> Staff</a>
+        <a href="#settings"><span class="sidebar-icon">⚙️</span> Settings</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-content">
+
+        <!-- HEADER -->
+        <header class="admin-header">
+            <h2>Comfyteria</h2>
+            <span>Owner / Staff Dashboard</span>
+            <a href="index.html">View Website</a>
+        </header>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard" id="dashboard">
+
+            <h1>Dashboard</h1>
+            <p>Manage your café menu and stock.</p>
+
+            <!-- DASHBOARD STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Menu Items</h3>
+                    <p id="total-items">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>In Stock</h3>
+                    <p id="in-stock">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Out of Stock</h3>
+                    <p id="out-stock">0</p>
+                </div>
+
+            </section>
+
+            <!-- MENU MANAGEMENT -->
+            <section class="menu-management" id="menu-management">
+
+                <div class="section-heading">
+                    <h2>🍽️ Menu Management</h2>
+
+                    <button type="button" onclick="showForm()">
+                        + Add New Item
+                    </button>
+                </div>
+
+                <form id="item-form" class="item-form">
+
+                    <input type="hidden" id="edit-id">
+
+                    <input
+                        type="text"
+                        id="item-name"
+                        placeholder="Item name"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="item-description"
+                        placeholder="Description"
+                        required
+                    >
+
+<label for="item-category">Category</label>
+
+<select id="item-category" required>
+    <option value="">Select Category</option>
+    <option value="Coffee">Coffee</option>
+    <option value="Tea">Tea</option>
+    <option value="Food">Food</option>
+    <option value="Desserts">Desserts</option>
+    <option value="Bakery">Bakery</option>
+    <option value="Specials">Specials</option>
+</select>
+
+
+                    <input
+                        type="number"
+                        id="item-price"
+                        placeholder="Price in ₹"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit">Save Item</button>
+
+                </form>
+
+                <div class="table-container">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="menu-list"></tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- ORDERS MANAGEMENT -->
+            <section class="menu-management" id="orders">
+
+                <div class="section-heading">
+                    <h2>🛍️ Orders Management</h2>
+                </div>
+
+                <!-- ORDER STATISTICS -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>🕒 Pending Orders</h3>
+                        <p id="pending-orders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>👨‍🍳 Preparing Orders</h3>
+                        <p id="preparing-orders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>✅ Ready Orders</h3>
+                        <p id="ready-orders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>🎉 Completed Orders</h3>
+                        <p id="completed-orders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>❌ Cancelled Orders</h3>
+                        <p id="cancelled-orders">0</p>
+                    </div>
+
+                </div>
+
+                <!-- ORDERS TABLE -->
+                <div class="table-container">
+                    <table>
+
+                        <thead>
+    <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Items</th>
+        <th>Total</th>
+        <th>Order Type</th>
+        <th>Payment Method</th>
+        <th>Delivery Address</th>
+        <th>Status</th>
+    </tr>
+</thead>
+
+                        <tbody id="orders-list">
+
+                            <tr data-items='[{"name":"Cappuccino","quantity":2}]'>
+                                <td>#1001</td>
+                                <td>Rahul</td>
+                                <td>2 Cappuccino</td>
+                                <td>₹240</td>
+                                <td>Dine-in</td>
+                                <td>Not specified</td>
+<td>—</td>
+
+                                <td>
+                                    <select
+                                        data-order-id="1001"
+                                        onchange="updateOrderStatus(this)"
+                                    >
+                                        <option>Pending</option>
+                                        <option>Preparing</option>
+                                        <option>Ready</option>
+                                        <option>Completed</option>
+                                        <option>Cancelled</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr data-items='[{"name":"Latte","quantity":1}]'>
+                                <td>#1002</td>
+                                <td>Priya</td>
+                                <td>1 Latte</td>
+                                <td>₹120</td>
+                                <td>Takeaway</td>
+                                <td>Not specified</td>
+<td>—</td>
+
+                                <td>
+                                    <select
+                                        data-order-id="1002"
+                                        onchange="updateOrderStatus(this)"
+                                    >
+                                        <option>Pending</option>
+                                        <option>Preparing</option>
+                                        <option>Ready</option>
+                                        <option>Completed</option>
+                                        <option>Cancelled</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                           <tr data-items='[{"name":"Latte","quantity":1},
+                           {"name":"Chocolate Cake","quantity":1},
+                           {"name":"Veg Sandwich","quantity":1}]'>
+                                        <td>#1003</td>
+                                        <td>Test Customer 2</td>
+                                        <td>1 Latte, 1 Chocolate Cake, 1 Veg Sandwich</td>
+                                        <td>₹350</td>
+                                        <td>Takeaway</td>
+                                        <td>Not specified</td>
+<td>—</td>
+                                        <td>
+                                            <select
+                                                data-order-id="1003"
+                                                onchange="updateOrderStatus(this)"
+                                            >
+                                                <option>Pending</option>
+                                                <option>Preparing</option>
+                                                <option>Ready</option>
+                                                <option>Completed</option>
+                                                <option>Cancelled</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                             </tbody>
+
+                                 </table>
+                                          </div>
+
+                                        </section>
+
+            <!-- RESERVATIONS & TABLE MANAGEMENT -->
+            <section class="menu-management" id="reservations">
+
+                <div class="section-heading">
+                    <h2>📅 Reservations & Table Management</h2>
+
+                    <button
+                        type="button"
+                        onclick="showReservationForm()"
+                    >
+                        + Add New Reservation
+                    </button>
+                </div>
+
+                <!-- RESERVATION FORM -->
+                <form id="reservation-form" class="item-form">
+
+                    <input
+                        type="text"
+                        id="customer-name"
+                        placeholder="Customer name"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="reservation-date"
+                        required
+                    >
+
+                    <input
+                        type="time"
+                        id="reservation-time"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="guest-count"
+                        placeholder="Number of guests"
+                        min="1"
+                        max="15"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        onclick="openTablePicker()"
+                    >
+                        🪑 Choose Table
+                    </button>
+
+                    <p id="selected-table-label">
+                        No table selected
+                    </p>
+
+                    <input
+                        type="number"
+                        id="table-number"
+                        min="1"
+                        max="15"
+                        readonly
+                        required
+                        hidden
+                    >
+
+                    <button type="submit">
+                        Add Reservation
+                    </button>
+
+                </form>
+
+                <!-- RESERVATION SUMMARY -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>🕒 Pending</h3>
+                        <p id="pending-reservations">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>✅ Confirmed</h3>
+                        <p id="confirmed-reservations">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>🎉 Completed</h3>
+                        <p id="completed-reservations">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>❌ Cancelled</h3>
+                        <p id="cancelled-reservations">0</p>
+                    </div>
+
+                </div>
+
+                <!-- TABLE SELECTION POPUP -->
+                <div id="table-picker" class="table-picker">
+
+                    <div class="table-picker-content">
+
+                        <div class="section-heading">
+                            <h2>🪑 Choose Your Table</h2>
+
+                            <button
+                                type="button"
+                                onclick="closeTablePicker()"
+                            >
+                                ✖
+                            </button>
+                        </div>
+
+                        <div class="table-status-legend">
+                            <span>🟢 Available</span>
+                            <span>🟡 Reserved</span>
+                            <span>🔴 Occupied</span>
+                        </div>
+
+                        <div class="table-grid" id="cafe-table-grid">
+
+                            <button type="button" class="cafe-table available" data-table="1">Table 01</button>
+                            <button type="button" class="cafe-table available" data-table="2">Table 02</button>
+                            <button type="button" class="cafe-table available" data-table="3">Table 03</button>
+                            <button type="button" class="cafe-table available" data-table="4">Table 04</button>
+                            <button type="button" class="cafe-table available" data-table="5">Table 05</button>
+
+                            <button type="button" class="cafe-table available" data-table="6">Table 06</button>
+                            <button type="button" class="cafe-table available" data-table="7">Table 07</button>
+                            <button type="button" class="cafe-table available" data-table="8">Table 08</button>
+                            <button type="button" class="cafe-table available" data-table="9">Table 09</button>
+                            <button type="button" class="cafe-table available" data-table="10">Table 10</button>
+
+                            <button type="button" class="cafe-table available" data-table="11">Table 11</button>
+                            <button type="button" class="cafe-table available" data-table="12">Table 12</button>
+                            <button type="button" class="cafe-table available" data-table="13">Table 13</button>
+                            <button type="button" class="cafe-table available" data-table="14">Table 14</button>
+                            <button type="button" class="cafe-table available" data-table="15">Table 15</button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RESERVATION LIST -->
+                <div class="section-heading">
+                    <h2>📋 Reservation Details</h2>
+                </div>
+
+                <div class="table-container">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Guests</th>
+                                <th>Table No.</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reservations-list">
+
+                        
+                  
+                                <tr data-reservation-id="1">
+                                <td>Rahul</td>
+                                <td>2026-11-26</td>
+                                <td>6:00 PM</td>
+                                <td>2</td>
+                                <td>05</td>
+
+                                <td>
+                                    <select>
+                                        <option>Pending</option>
+                                        <option>Confirmed</option>
+                                        <option>Seated</option>
+                                        <option>Completed</option>
+                                        <option>Cancelled</option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <button
+                                        type="button"
+                                        onclick="checkInReservation(this)"
+                                    >
+                                        ✅ Check In
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onclick="checkOutReservation(this)"
+                                        disabled
+                                    >
+                                        🚪 Check Out
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-reservation-id="2">
+                                <td>Priya</td>
+                                <td>2026-11-27</td>
+                                <td>7:30 PM</td>
+                                <td>4</td>
+                                <td>08</td>
+
+                                <td>
+                                    <select>
+                                        <option>Pending</option>
+                                        <option selected>Confirmed</option>
+                                        <option>Seated</option>
+                                        <option>Completed</option>
+                                        <option>Cancelled</option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <button
+                                        type="button"
+                                        onclick="checkInReservation(this)"
+                                    >
+                                        ✅ Check In
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onclick="checkOutReservation(this)"
+                                        disabled
+                                    >
+                                        🚪 Check Out
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- INVENTORY MANAGEMENT -->
+            <section class="menu-management" id="inventory">
+
+                <div class="section-heading">
+                    <h2>📦 Inventory Management</h2>
+
+                    <button
+                        type="button"
+                        onclick="showInventoryForm()"
+                    >
+                        + Add Inventory Item
+                    </button>
+                 
+
+                    <button
+    type="button"
+    onclick="showStockAdditionForm()"
+>
+    + Add Stock
+</button>
+                </div>
+
+                <!-- INVENTORY STATISTICS -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Total Items</h3>
+                        <p id="inventory-total">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>In Stock</h3>
+                        <p id="inventory-in-stock">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Low Stock</h3>
+                        <p id="inventory-low-stock">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Out of Stock</h3>
+                        <p id="inventory-out-stock">0</p>
+                    </div>
+
+                </div>
+
+                
+<!-- ADD INVENTORY FORM -->
+<form id="inventory-form" class="item-form">
+
+    <input
+        type="text"
+        id="inventory-name"
+        placeholder="Item name (e.g. Coffee Beans)"
+        required
+    >
+
+    <input
+        type="text"
+        id="inventory-category"
+        placeholder="Category (e.g. Beverages)"
+        required
+    >
+
+    <input
+        type="number"
+        id="inventory-quantity"
+        placeholder="Available quantity"
+        min="0"
+        step="any"
+        required
+    >
+
+    <select id="inventory-unit" required>
+        <option value="">Select unit</option>
+        <option value="kg">Kilograms (kg)</option>
+        <option value="litres">Litres</option>
+        <option value="pieces">Pieces</option>
+        <option value="packets">Packets</option>
+        <option value="grams">Grams</option>
+    </select>
+
+    <input
+        type="number"
+        id="inventory-minimum"
+        placeholder="Minimum stock level"
+        min="0"
+        step="any"
+        required
+    >
+
+    <button type="submit">
+        Save Inventory Item
+    </button>
+
+</form>
+
+<!-- ADD STOCK FORM -->
+
+<form id="stock-add-form" class="item-form" style="display: none;">
+
+    <h3>Add Existing Stock</h3>
+
+    <select id="stock-item-select" required>
+        <option value="">Select Inventory Item</option>
+    </select>
+
+    <input
+        type="number"
+        id="stock-add-quantity"
+        placeholder="Enter quantity to add"
+        min="0.0001"
+        step="any"
+        required
+    >
+
+    <button type="submit">
+        Add Stock
+    </button>
+
+    <button
+        type="button"
+        onclick="hideStockAdditionForm()"
+    >
+        Cancel
+    </button>
+
+</form>
+
+
+                <!-- INVENTORY TABLE -->
+                <div class="table-container">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Minimum Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <!-- INVENTORY SEARCH AND FILTER -->
+
+<div class="inventory-filters">
+
+    <input
+        type="text"
+        id="inventory-search"
+        placeholder="🔍 Search inventory item..."
+    >
+
+    <select id="inventory-category-filter">
+        <option value="">All Categories</option>
+    </select>
+
+    <select id="inventory-status-filter">
+        <option value="">All Stock Status</option>
+        <option value="In Stock">In Stock</option>
+        <option value="Low Stock">Low Stock</option>
+        <option value="Out of Stock">Out of Stock</option>
+    </select>
+
+</div>
+
+                        <tbody id="inventory-list"></tbody>
+
+                    </table>
+                </div>
+            </section>
+
+            <!-- STOCK HISTORY -->
+            <section class="menu-management" id="stock-history">
+
+                <div class="section-heading">
+                    <h2>📜 Stock Usage History</h2>
+                </div>
+
+                <p>Track ingredients used in completed orders.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Ingredient</th>
+                                <th>Quantity Used</th>
+                                <th>Previous Stock</th>
+                                <th>Remaining Stock</th>
+                                <th>Date & Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stock-history-list"></tbody>
+                    </table>
+                </div>
+
+            </section>
+            <!-- LOW STOCK ALERTS -->
+<section class="menu-management" id="low-stock">
+
+    <div class="section-heading">
+        <h2>⚠️ Low Stock Alerts</h2>
+    </div>
+
+    <p>Ingredients that need to be restocked.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Available Quantity</th>
+                    <th>Minimum Required</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="low-stock-list"></tbody>
+        </table>
+    </div>
+
+</section>
+<!-- REPORTS -->
+<section class="menu-management" id="reports">
+
+    <div class="section-heading">
+        <h2>📊 Café Reports</h2>
+    </div>
+
+    <p>Overview of your café's performance.</p>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>Total Orders</h3>
+            <p id="report-total-orders">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Revenue</h3>
+            <p id="report-total-revenue">₹0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Completed Orders</h3>
+            <p id="report-completed-orders">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Cancelled Orders</h3>
+            <p id="report-cancelled-orders">0</p>
+        </div>
+
+    </div>
+
+    <h3>Best-Selling Items</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Menu Item</th>
+                    <th>Quantity Sold</th>
+                </tr>
+            </thead>
+
+            <tbody id="report-best-selling"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- STAFF MANAGEMENT -->
+
+<section class="menu-management" id="staff">
+
+    <div class="section-heading">
+        <h2>👥 Staff Management</h2>
+
+        <button onclick="showStaffForm()">
+            + Add Staff
+        </button>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>Total Staff</h3>
+            <p id="total-staff">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Active Staff</h3>
+            <p id="active-staff">0</p>
+        </div>
+
+    </div>
+
+    <!-- ADD STAFF FORM -->
+
+    <form id="staff-form" style="display: none;">
+
+        <h3 id="staff-form-title">Add New Staff</h3>
+
+        <input
+            type="hidden"
+            id="staff-edit-id"
+        >
+
+        <input
+            type="text"
+            id="staff-name"
+            placeholder="Staff Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="staff-email"
+            placeholder="Email Address"
+            required
+        >
+
+        <input
+    type="tel"
+    id="staff-phone"
+    placeholder="Enter 10-digit Phone Number"
+    maxlength="10"
+    minlength="10"
+    pattern="[0-9]{10}"
+    inputmode="numeric"
+    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+    required
+
+        >
+        <input
+            type="number"
+            id="staff-salary"
+            placeholder="Monthly Salary (₹)"
+            min="1"
+            required
+        >
+
+        <select id="staff-role" required>
+            <option value="">Select Role</option>
+            <option value="Manager">Manager</option>
+            <option value="Cashier">Cashier</option>
+            <option value="Chef">Chef</option>
+            <option value="Waiter">Waiter</option>
+        </select>
+
+        <select id="staff-status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+
+        <button type="submit">Save Staff</button>
+
+        <button type="button" onclick="hideStaffForm()">
+            Cancel
+        </button>
+
+    </form>
+
+    <!-- STAFF TABLE -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Monthly Salary</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="staff-list"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+<!-- SETTINGS MANAGEMENT -->
+<section class="menu-management" id="settings">
+
+    <div class="section-heading">
+        <h2>⚙️ Café Settings</h2>
+    </div>
+
+    <h3>General Information</h3>
+<!-- DELIVERY SETTINGS -->
+<div class="delivery-settings">
+    <h3>Delivery Settings</h3>
+    <p>Manage home delivery options for Comfyteria.</p>
+
+    <label>
+        <input
+            type="checkbox"
+            id="settings-delivery-enabled"
+            checked
+        >
+        Enable Home Delivery
+    </label>
+</div>
+
+<div>
+    <label>Delivery Charge (₹)</label>
+    <input
+        type="number"
+        id="settings-delivery-charge"
+        min="0"
+        value="30"
+        required
+    >
+</div>
+
+<div>
+    <label>Minimum Order Amount (₹)</label>
+    <input
+        type="number"
+        id="settings-minimum-order"
+        min="0"
+        value="100"
+        required
+    >
+</div>
+
+<div>
+    <label>Estimated Delivery Time (minutes)</label>
+    <input
+        type="number"
+        id="settings-delivery-time"
+        min="1"
+        value="30"
+        required
+    >
+</div>
+<form id="settings-form">
+
+    <div>
+        <label>Café Name</label>
+        <input
+            type="text"
+            id="settings-cafe-name"
+            value="Comfyteria"
+            required
+        >
+    </div>
+
+    <div>
+        <label>Café Email</label>
+        <input
+            type="email"
+            id="settings-cafe-email"
+            placeholder="Enter café email"
+            required
+        >
+    </div>
+
+    <div>
+        <label>Phone Number</label>
+        <input
+            type="tel"
+            id="settings-cafe-phone"
+            placeholder="Enter phone number"
+            required
+        >
+    </div>
+
+    <div>
+        <label>Café Address</label>
+        <textarea
+            id="settings-cafe-address"
+            placeholder="Enter café address"
+            required
+        ></textarea>
+    </div>
+<!-- BUSINESS HOURS -->
+
+<div>
+    <label>Opening Time</label>
+    <input
+        type="time"
+        id="settings-opening-time"
+        value="09:00"
+        required
+    >
+</div>
+
+<div>
+    <label>Closing Time</label>
+    <input
+        type="time"
+        id="settings-closing-time"
+        value="00:00"
+        required
+    >
+</div>
+
+<div>
+    <label>Days Open</label>
+    <input
+        type="text"
+        id="settings-days-open"
+        value="Monday - Sunday"
+        required
+    >
+</div>
+<!-- PAYMENT SETTINGS -->
+
+<div class="payment-settings">
+
+    <h3>Payment Methods</h3>
+    <p>Select the payment methods accepted by Comfyteria.</p>
+
+    <label>
+        <input type="checkbox" id="payment-upi" value="UPI" checked>
+        UPI
+    </label>
+
+    <label>
+        <input type="checkbox" id="payment-card" value="Cards" checked>
+        Debit / Credit Cards
+    </label>
+
+    <label>
+        <input type="checkbox" id="payment-cash" value="Cash" checked>
+        Cash at Café
+    </label>
+
+</div>
+    <button type="submit">Save Settings</button>
+
+</form>
+</section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

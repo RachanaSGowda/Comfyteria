@@ -1,0 +1,991 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F3E9DA;
+    color: #28231F;
+}
+
+.admin-header {
+    background: #684638;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-header a {
+    color: white;
+    text-decoration: none;
+    background: #87947A;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.dashboard {
+    padding: 40px 5%;
+}
+
+.dashboard > p {
+    margin-top: 8px;
+    color: #74665c;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+.stat-card h3 {
+    color: #684638;
+    font-size: 17px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.menu-management {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #87947A;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.item-form {
+    display: none;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    background: #F3E9DA;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.item-form input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #F3E9DA;
+    color: #684638;
+}
+
+@media (max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+/* Dashboard Sidebar */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #684638;
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #87947A;
+    transform: translateX(4px);
+}
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+/* Mobile View */
+@media (max-width: 700px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 10px;
+    }
+
+    .sidebar a {
+        padding: 9px;
+    }
+}
+.sidebar-icon {
+    display: inline-block;
+    width: 28px;
+    font-size: 17px;
+}
+
+/* Dashboard layout improvements */
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+/* Responsive summary cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+/* Prevent tables from getting cut off */
+#menu-management,
+#orders,
+#reservations {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Reservation action buttons */
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 3px;
+    transition: 0.2s ease;
+}
+
+.edit-btn {
+    background: #87947A;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #6f7c63;
+}
+
+.delete-btn {
+    background: #684638;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #493126;
+}
+
+#reservations-list td:last-child {
+    white-space: nowrap;
+    min-width: 155px;
+}
+.add-reservation-btn {
+    background: #684638;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+.add-reservation-btn:hover {
+    background: #87947A;
+}
+
+#reservation-form {
+    display: none;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+/* TABLE AVAILABILITY DESIGN */
+
+.table-date-filter {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.table-date-filter input {
+    padding: 10px;
+    border: 1px solid #d5c5b5;
+    border-radius: 8px;
+}
+
+.table-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(100px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.cafe-table {
+    padding: 22px 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cafe-table.available {
+    background: #dce9d8;
+    color: #355b35;
+}
+
+.cafe-table.booked {
+    background: #f4d6d2;
+    color: #923f36;
+    cursor: not-allowed;
+}
+
+.cafe-table.occupied {
+    background: #f7e8c4;
+    color: #80601f;
+    cursor: not-allowed;
+}
+
+.cafe-table.selected {
+    outline: 3px solid #684638;
+    transform: scale(1.04);
+}
+
+.cafe-table.available:hover {
+    background: #87947a;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .table-grid {
+        grid-template-columns: repeat(3, minmax(80px, 1fr));
+        gap: 12px;
+    }
+}
+/* TABLE SELECTION POPUP */
+
+.table-picker {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 35, 31, 0.65);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.table-picker-content {
+    background: #F3E9DA;
+    width: 100%;
+    max-width: 620px;
+    padding: 30px;
+    border-radius: 18px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.table-picker-content .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.table-status-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.table-picker .table-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.table-picker .cafe-table {
+    min-height: 65px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.table-picker .cafe-table.available {
+    background: #DCEAD8;
+    color: #315C35;
+}
+
+.table-picker .cafe-table.reserved {
+    background: #F8E5AE;
+    color: #795B16;
+    cursor: not-allowed;
+}
+
+.table-picker .cafe-table.occupied {
+    background: #F3D0D0;
+    color: #922D2D;
+    cursor: not-allowed;
+}
+
+.table-picker .cafe-table:hover:not(:disabled) {
+    background: #87947A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.table-picker .cafe-table:disabled {
+    opacity: 1;
+}
+
+@media (max-width: 500px) {
+    .table-picker-content {
+        padding: 18px;
+    }
+
+    .table-picker .table-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===================================
+   RECIPE MANAGER
+=================================== */
+
+.recipe-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 35, 31, 0.7);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.recipe-modal-content {
+    background: #F3E9DA;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.recipe-modal-content h2 {
+    color: #684638;
+    margin-bottom: 8px;
+}
+
+.recipe-modal-content h3 {
+    color: #684638;
+    margin: 25px 0 12px;
+}
+
+.recipe-modal-content p {
+    color: #6b625b;
+    margin-bottom: 20px;
+}
+
+.recipe-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recipe-inputs input,
+.recipe-inputs select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d2c1ad;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.recipe-modal-content button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #684638;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.recipe-modal-content button:hover {
+    background: #87947A;
+}
+
+.recipe-ingredient-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.recipe-ingredient-row span {
+    color: #28231F;
+    font-weight: 500;
+}
+
+.recipe-ingredient-row button {
+    background: #a94442;
+    padding: 8px 12px;
+}
+
+@media (max-width: 500px) {
+    .recipe-modal-content {
+        padding: 20px;
+    }
+}
+
+/* ===================================
+   STAFF MANAGEMENT FORM
+=================================== */
+
+#staff-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    padding: 25px;
+    margin: 25px 0;
+    background: #f8f3eb;
+    border-radius: 12px;
+}
+
+#staff-form h3 {
+    margin: 0 0 10px;
+    color: #684638;
+}
+
+#staff-form input,
+#staff-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d5c8b8;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#staff-form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#staff-form button:hover {
+    opacity: 0.85;
+}
+/* CAFÉ SETTINGS FORM */
+
+#settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 550px;
+    padding: 20px;
+}
+
+#settings-form input,
+#settings-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d5c8b8;
+    border-radius: 6px;
+}
+
+#settings-form textarea {
+    min-height: 90px;
+}
+
+#settings-form button {
+    padding: 12px;
+    cursor: pointer;
+}
+/* ===================================
+   CAFÉ SETTINGS FORM DESIGN
+=================================== */
+
+#settings-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 25px;
+    max-width: 850px;
+    padding: 25px;
+    margin-top: 20px;
+    background: #f8f3eb;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#settings-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #684638;
+}
+
+#settings-form input,
+#settings-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d5c8b8;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+#settings-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#settings-form button {
+    grid-column: 1 / -1;
+    width: 180px;
+    padding: 13px;
+    background: #87947a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#settings-form button:hover {
+    background: #684638;
+}
+
+@media (max-width: 600px) {
+    #settings-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* STAFF STATISTICS - SIDE BY SIDE */
+
+#staff .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#staff .dashboard-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f1f1f1;
+    box-sizing: border-box;
+}
+
+#staff .dashboard-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #5b514b;
+    margin: 0 0 12px;
+}
+
+#staff .dashboard-card p {
+    font-size: 26px;
+    font-weight: 700;
+    color: #292929;
+    margin: 0;
+}
+
+/* CAFE REPORTS DESIGN */
+
+#reports .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#reports .dashboard-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f1f1f1;
+    box-sizing: border-box;
+}
+
+#reports .dashboard-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #5b514b;
+    margin: 0 0 12px;
+}
+
+#reports .dashboard-card p {
+    font-size: 26px;
+    font-weight: 700;
+    color: #292929;
+    margin: 0;
+}
+
+#reports > h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+    color: #3d342f;
+}
+
+#reports .table-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+#reports table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#reports th {
+    background: #f3e9d9;
+    color: #5b4638;
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+}
+
+#reports td {
+    padding: 14px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    #reports .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    #reports .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CAFE SETTINGS - MODERN DESIGN */
+
+#settings {
+    padding: 25px;
+}
+
+#settings > h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #44372f;
+    margin: 25px 0 15px;
+}
+
+/* Delivery settings card */
+
+#settings .delivery-settings {
+    background: #f5eee3;
+    padding: 22px;
+    border-radius: 14px;
+    margin: 20px 0;
+    border: 1px solid #eadfce;
+}
+
+#settings .delivery-settings h3,
+#settings .payment-settings h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #594638;
+    margin: 0 0 10px;
+}
+
+#settings .delivery-settings p,
+#settings .payment-settings p {
+    color: #766b62;
+    margin-bottom: 15px;
+}
+
+#settings .delivery-settings label,
+#settings .payment-settings label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 20px 8px 0;
+    font-weight: 500;
+}
+
+/* Delivery input fields */
+
+#settings > div:not(.section-heading):not(.delivery-settings) {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+    border: 1px solid #eee8df;
+}
+
+#settings label {
+    display: block;
+    font-weight: 600;
+    color: #51443b;
+    margin-bottom: 8px;
+}
+
+#settings input:not([type="checkbox"]),
+#settings select,
+#settings textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded5ca;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: #fff;
+}
+
+#settings input:focus,
+#settings textarea:focus,
+#settings select:focus {
+    outline: none;
+    border-color: #89977f;
+    box-shadow: 0 0 0 3px rgba(137, 151, 127, 0.15);
+}
+
+/* Settings form layout */
+
+#settings-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #eee8df;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+#settings-form > div {
+    min-width: 0;
+}
+
+#settings-form .payment-settings {
+    grid-column: 1 / -1;
+    background: #f5eee3;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Save button */
+
+#settings-form button[type="submit"] {
+    grid-column: 1 / -1;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #89977f;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#settings-form button[type="submit"]:hover {
+    background: #718168;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    #settings-form {
+        grid-template-columns: 1fr;
+    }
+
+    #settings-form .payment-settings,
+    #settings-form button[type="submit"] {
+        grid-column: 1;
+    }
+}
+
+/* PAYMENT METHODS - IMPROVED DESIGN */
+
+#settings-form .payment-settings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    background: #f5eee3;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #eadfce;
+}
+
+#settings-form .payment-settings h3,
+#settings-form .payment-settings p {
+    grid-column: 1 / -1;
+}
+
+#settings-form .payment-settings label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    background: #ffffff;
+    padding: 16px 12px;
+    border: 1px solid #e8dfd3;
+    border-radius: 10px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #51443b;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#settings-form .payment-settings label:hover {
+    border-color: #89977f;
+    background: #fbfcf9;
+}
+
+#settings-form .payment-settings input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #89977f;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+@media (max-width: 550px) {
+    #settings-form .payment-settings {
+        grid-template-columns: 1fr;
+    }
+}

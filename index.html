@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comfyteria | Sip Relax Repeat</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <img src="logo.png" alt="Comfyteria Logo" class="site-logo">
+
+        <nav>
+            <a href="#home" data-en="Home" data-kn="ಮುಖಪುಟ">Home</a>
+            <a href="#menu" data-en="Menu" data-kn="ಆಹಾರ ಪಟ್ಟಿ">Menu</a>
+            <a href="#order" data-en="Order" data-kn="ಆರ್ಡರ್">Order</a>
+            <a href="#reservations" data-en="Reservations" data-kn="ಮೀಸಲಾತಿ">Reservations</a>
+            <a href="#contact" data-en="Contact" data-kn="ಸಂಪರ್ಕ">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <input
+    type="search"
+    id="menu-search"
+    placeholder="Search menu items..."
+>
+            <span>🛒</span>
+        </div>
+    </header>
+
+    <!-- Welcome and language bar -->
+    <section id="language-selection">
+        <div>
+            <h2>Welcome to Comfyteria</h2>
+            <p> 🥐Enjoy your favourite moments with us.</p>
+        </div>
+
+        <div>
+            <button onclick="setLanguage('en')">English</button>
+            <button onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- Hero banner -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 data-en="Your Little Corner of Comfort"
+                    data-kn="ನಿಮ್ಮ ನೆಮ್ಮದಿಯ ಪುಟ್ಟ ತಾಣ">
+                    Your Little Corner of Comfort
+                </h1>
+
+                <p data-en="Fresh coffee, delicious food and beautiful moments."
+                   data-kn="ತಾಜಾ ಕಾಫಿ, ರುಚಿಕರವಾದ ಆಹಾರ ಮತ್ತು ಸುಂದರ ಕ್ಷಣಗಳು.">
+                    Fresh coffee, delicious food and beautiful moments.
+                </p>
+
+                <a href="#menu" class="order-btn"
+                   data-en="Order Now" data-kn="ಈಗ ಆರ್ಡರ್ ಮಾಡಿ">
+                    Order Now
+                </a>
+            </div>
+        </section>
+<!-- Collections -->
+<section class="collections" id="collections">
+
+    <h2 data-en="Handcrafted Favourites"
+        data-kn="ನಮ್ಮ ವಿಶೇಷ ಆಯ್ಕೆಗಳು">
+        Handcrafted Favourites
+    </h2>
+
+    <div class="collection-grid">
+
+        <div class="collection-card" onclick="filterMenuByCategory('Coffee')">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Coffee">
+            <h3 data-en="Coffee" data-kn="ಕಾಫಿ">Coffee</h3>
+        </div>
+
+        <div class="collection-card" onclick="filterMenuByCategory('Tea')">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400" alt="Tea">
+            <h3 data-en="Tea" data-kn="ಚಹಾ">Tea</h3>
+        </div>
+
+        <div class="collection-card" onclick="filterMenuByCategory('Food')">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400" alt="Food">
+            <h3 data-en="Food" data-kn="ಆಹಾರ">Food</h3>
+        </div>
+
+        <div class="collection-card" onclick="filterMenuByCategory('Desserts')">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Desserts">
+            <h3 data-en="Desserts" data-kn="ಸಿಹಿತಿಂಡಿಗಳು">Desserts</h3>
+        </div>
+
+        <div class="collection-card" onclick="filterMenuByCategory('Bakery')">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="Bakery">
+            <h3 data-en="Bakery" data-kn="ಬೇಕರಿ">Bakery</h3>
+        </div>
+
+        <div class="collection-card" onclick="filterMenuByCategory('Specials')">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400" alt="Specials">
+            <h3 data-en="Specials" data-kn="ವಿಶೇಷಗಳು">Specials</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- Menu section -->
+<section class="menu-section" id="menu">
+
+    <h2>Explore Our Menu</h2>
+
+<p>Freshly prepared with love ❤️</p>
+
+<button type="button" onclick="filterMenuByCategory('')">
+    Show All Menu
+</button>
+
+    <div class="menu-grid" id="menu-grid">
+
+        <!-- Menu items will appear here automatically -->
+
+    </div>
+
+</section>
+
+
+<!-- Shopping Cart Section -->
+<section class="cart-section" id="order">
+
+    <h2>Your Shopping Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+    </div>
+
+    <button id="checkout-btn">
+        Proceed to Checkout
+    </button>
+
+    <!-- Checkout Form -->
+    <div id="checkout-form" style="display: none;">
+
+        <h2>Customer Details</h2>
+
+        <label>Customer Name <span style="color:red;">*</span></label>
+        <input type="text" id="customer-name"
+            placeholder="Enter your name" required>
+
+        <label>Phone Number <span style="color:red;">*</span></label>
+        <input type="tel" id="customer-phone"
+            placeholder="Enter 10-digit phone number"
+            maxlength="10" required>
+
+        <label>Order Type <span style="color:red;">*</span></label>
+        <select id="order-type" required>
+            <option value="">Select Order Type</option>
+            <option value="Dine-in">Dine-in</option>
+            <option value="Takeaway">Takeaway</option>
+            <option value="Home Delivery">Home Delivery</option>
+        </select>
+
+        <div id="delivery-address-section" style="display:none;">
+
+            <label>Delivery Address <span style="color:red;">*</span></label>
+            <textarea id="customer-address"
+                placeholder="Enter your complete delivery address"></textarea>
+
+        </div>
+
+        <label>Payment Method <span style="color:red;">*</span></label>
+        <select id="payment-method" required>
+            <option value="">Select Payment Method</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="Cash at Café">Cash at Café</option>
+        </select>
+
+        <button type="button" id="place-order-btn">
+            Place Order
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ORDER TRACKING SECTION -->
+
+<section class="tracking-section" id="track-order">
+
+    <h2>📦 Track Your Order</h2>
+
+    <p>Enter your Order ID to check your order status.</p>
+
+    <div class="tracking-form">
+
+        <input
+    type="text"
+    id="tracking-order-id"
+    placeholder="Enter your Order ID"
+>
+
+        <button type="button" id="track-order-btn">
+            Track Order
+        </button>
+
+    </div>
+
+    <div id="tracking-result"></div>
+
+</section>
+
+<!-- RESERVATIONS SECTION -->
+<section id="reservations" class="reservations-section">
+
+    <h2>Reserve Your Table ☕</h2>
+    <p>Plan your visit to Comfyteria. We'd love to welcome you!</p>
+
+    <button type="button" onclick="document.getElementById('reservation-form').scrollIntoView({behavior:'smooth'})">
+        Book a Table
+    </button>
+
+    <div id="reservation-form"></div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+
+    <h2>Contact Us ☕</h2>
+    <p>We'd love to hear from you!</p>
+
+    <p>📍 Visit us at Comfyteria</p>
+    <p>📞 Phone: Add your café phone number</p>
+    <p>✉️ Email: Add your café email</p>
+
+</section>
+
+    </main>
+    
+    
+
+</body>
+</html>
