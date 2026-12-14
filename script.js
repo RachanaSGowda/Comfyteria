@@ -67,6 +67,25 @@ function filterMenuByCategory(category) {
 
     const menuGrid = document.getElementById("menu-grid");
 
+    menuGrid.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+});
+    }
+function showAllMenuItems() {
+
+    selectedMenuCategory = "";
+
+    const searchInput = document.getElementById("menu-search");
+
+    if (searchInput) {
+        searchInput.value = "";
+    }
+
+    displayWebsiteMenu();
+
+    const menuGrid = document.getElementById("menu-grid");
+
     if (menuGrid) {
         menuGrid.scrollIntoView({
             behavior: "smooth",
@@ -74,7 +93,6 @@ function filterMenuByCategory(category) {
         });
     }
 }
-
 
 // ===================================
 // DISPLAY MENU
