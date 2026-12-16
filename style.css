@@ -969,3 +969,21 @@ button {
     transform: translateY(-3px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
+/* ACTIVE COLLECTION HIGHLIGHT */
+
+.collection-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.collection-card.active {
+    border: 3px solid #8b5e3c;
+    border-radius: 15px;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(139, 94, 60, 0.3);
+}
+
+.collection-card.active h3 {
+    color: #8b5e3c;
+    font-weight: bold;
+}

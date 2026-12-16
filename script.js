@@ -51,9 +51,29 @@ let cart = JSON.parse(
 
 let selectedMenuCategory = "";
 
+function updateActiveCollection() {
+
+    const collectionCards = document.querySelectorAll(
+        ".collection-card"
+    );
+
+    collectionCards.forEach(function(card) {
+
+        if (card.dataset.category === selectedMenuCategory) {
+            card.classList.add("active");
+        } else {
+            card.classList.remove("active");
+        }
+
+    });
+
+}
+
 function filterMenuByCategory(category) {
 
     selectedMenuCategory = category;
+
+    updateActiveCollection();
 
     // Clear the search box
     const searchInput = document.getElementById("menu-search");
@@ -75,6 +95,8 @@ function filterMenuByCategory(category) {
 function showAllMenuItems() {
 
     selectedMenuCategory = "";
+
+    updateActiveCollection();
 
     const searchInput = document.getElementById("menu-search");
 
@@ -117,7 +139,19 @@ function displayWebsiteMenu() {
         "Pasta Alfredo": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500",
         "Latte": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500",
         "Espresso": "https://img.freepik.com/premium-photo/capturing-essence-espresso-closeup-coffee-crema_1106454-17778.jpg",
-        "Cold Coffee": "https://th.bing.com/th/id/OIP.pJmjTTZoO_j0ujl06k3J2gHaLH?w=195&h=292&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+        "Cold Coffee": "https://th.bing.com/th/id/OIP.pJmjTTZoO_j0ujl06k3J2gHaLH?w=195&h=292&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+        "Butter Croissant":"https://th.bing.com/th/id/OIP.i6Zzr_mDMI2kxiePswxLTgHaEJ?w=307&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+        "Blueberry Muffin":"https://th.bing.com/th/id/OIF.RSttwow1aVcBn7ejI2G0IA?w=195&h=195&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+        "Caramel Special Coffee":"https://th.bing.com/th/id/OIP.DzNYCA54yPqF1ojJPfvZlAHaK0?w=195&h=286&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+        "Brownie Sundae":"https://th.bing.com/th/id/OIP.3CCLwP7xY81zRZ3F4cADMwHaHa?w=282&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+
+
+        
+ 
+
+
+
+
     };
 
     const searchInput = document.getElementById("menu-search");
@@ -147,9 +181,27 @@ function displayWebsiteMenu() {
     });
 
     if (filteredItems.length === 0) {
-        menuGrid.innerHTML = "<p>No matching menu items found.</p>";
-        return;
-    }
+
+    menuGrid.innerHTML = `
+        <div class="empty-menu-message">
+            <h3>☕ Nothing on the menu right now!</h3>
+
+            <p>
+                ${
+                    selectedMenuCategory
+                    ? "No items available in " + selectedMenuCategory + " right now. Please check back soon!"
+                    : "No matching items found. Try another search."
+                }
+            </p>
+
+            <button type="button" onclick="showAllMenuItems()">
+                View All Menu Items
+            </button>
+        </div>
+    `;
+
+    return;
+}
 
     filteredItems.forEach(function(item) {
 
